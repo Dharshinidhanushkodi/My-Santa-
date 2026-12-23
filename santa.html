@@ -1,0 +1,439 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dear Santa - Our Little Memories</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f8eee7, #eadde5);
+    font-family: Georgia, 'Times New Roman', serif;
+    color: #342b32;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+}
+
+button, input {
+    font: inherit;
+}
+
+.wallet-wrap {
+    width: min(100%, 460px);
+}
+
+.wallet {
+    background: linear-gradient(145deg, #7b465a, #4d3445);
+    padding: 15px;
+    border-radius: 30px;
+    box-shadow: 0 28px 70px #56394b55;
+}
+
+.wallet-inner {
+    background: linear-gradient(150deg, #fffaf5, #f5e9e8);
+    border-radius: 21px;
+    padding: 30px 25px;
+    position: relative;
+    overflow: hidden;
+    min-height: 510px;
+}
+
+.stitch {
+    border: 1px dashed #c99da8;
+    border-radius: 14px;
+    padding: 24px 18px;
+    text-align: center;
+}
+
+.eyebrow {
+    font: 11px Arial, sans-serif;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #bd788c;
+}
+
+h1 {
+    font-size: 35px;
+    font-weight: normal;
+    margin: 15px 0 8px;
+}
+
+.subtitle {
+    color: #8a7882;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.lock-icon {
+    font-size: 42px;
+    margin: 25px 0 15px;
+    color: #9a6578;
+}
+
+.pin {
+    width: 100%;
+    max-width: 230px;
+    text-align: center;
+    letter-spacing: 12px;
+    padding: 13px;
+    border: 1px solid #d9bdc4;
+    border-radius: 12px;
+    background: white;
+    font-size: 21px;
+    outline: none;
+}
+
+.primary {
+    display: block;
+    width: 100%;
+    max-width: 230px;
+    margin: 15px auto;
+    border: none;
+    border-radius: 30px;
+    background: #75485b;
+    color: white;
+    padding: 13px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.primary:hover {
+    background: #5c3748;
+    transform: translateY(-2px);
+}
+
+.error {
+    color: #a3485c;
+    font: 13px Arial, sans-serif;
+    min-height: 20px;
+}
+
+.hint {
+    font: 12px Arial, sans-serif;
+    color: #8a7882;
+    margin-top: 15px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.opened {
+    width: min(100%, 900px);
+    margin: auto;
+}
+
+.opened .wallet-inner {
+    min-height: unset;
+    padding: 28px;
+}
+
+.topline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.tag {
+    font: 11px Arial, sans-serif;
+    letter-spacing: 2px;
+    color: #bd788c;
+    text-transform: uppercase;
+}
+
+.small-btn {
+    border: 1px solid #d9bdc4;
+    background: #fffaf5;
+    color: #75485b;
+    padding: 8px 13px;
+    border-radius: 20px;
+    cursor: pointer;
+    font: 12px Arial, sans-serif;
+}
+
+.opened h1 {
+    font-size: clamp(30px, 5vw, 46px);
+    margin: 22px 0 8px;
+}
+
+.intro {
+    font-size: 16px;
+    color: #8a7882;
+    line-height: 1.7;
+}
+
+.music-box {
+    background: #fffdfb;
+    border: 1px solid #ead6da;
+    border-radius: 15px;
+    padding: 16px;
+    margin: 25px 0;
+}
+
+.music-box label {
+    display: block;
+    font: 12px Arial, sans-serif;
+    letter-spacing: 2px;
+    color: #805c69;
+    margin-bottom: 12px;
+}
+
+.music-box iframe {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: none;
+    border-radius: 10px;
+}
+
+.section-title {
+    font-size: 25px;
+    font-weight: normal;
+    margin: 28px 0 15px;
+}
+
+.letter {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: #fffdfb;
+    border: 1px solid #ead6da;
+    border-radius: 16px;
+    padding: 22px;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.footer {
+    text-align: center;
+    color: #9a7c87;
+    font-size: 13px;
+    margin: 25px 0 5px;
+}
+
+@media(max-width: 560px) {
+    body {
+        padding: 12px;
+    }
+
+    .wallet-inner {
+        padding: 22px 16px;
+    }
+
+    .letter {
+        padding: 17px;
+        font-size: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOCK SCREEN -->
+
+<main class="wallet-wrap" id="locked">
+
+    <div class="wallet">
+        <div class="wallet-inner">
+
+            <div class="stitch">
+
+                <div class="eyebrow">
+                    A little place, just for you
+                </div>
+
+                <h1>Dear Santa</h1>
+
+                <div class="subtitle">
+                    A tiny wallet holding a thousand thoughts,
+                    <br>
+                    memories and words from my heart.
+                </div>
+
+                <div class="lock-icon">♡</div>
+
+                <div class="subtitle">
+                    Enter the secret number to open
+                </div>
+
+                <br>
+
+                <input
+                    class="pin"
+                    id="pin"
+                    type="password"
+                    inputmode="numeric"
+                    maxlength="8"
+                    placeholder="••••"
+                >
+
+                <button class="primary" id="unlock">
+                    Open my little wallet
+                </button>
+
+                <div class="error" id="error"></div>
+
+                <div class="hint">
+                    Some memories are meant to be kept close.
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</main>
+
+
+<!-- MAIN WEBSITE -->
+
+<main class="opened hidden" id="content">
+
+    <div class="wallet">
+        <div class="wallet-inner">
+
+            <div class="topline">
+
+                <span class="tag">
+                    Our little corner of the world
+                </span>
+
+                <button class="small-btn" id="lockAgain">
+                    Close wallet
+                </button>
+
+            </div>
+
+            <h1>For my favourite person ♡</h1>
+
+            <p class="intro">
+                Akash, this little wallet is filled with
+                things I wanted you to know, remember,
+                and keep close. Take your time.
+            </p>
+
+
+            <!-- YOUTUBE MUSIC -->
+
+            <div class="music-box">
+
+                <label>OUR SONG ♡</label>
+
+                <iframe
+                    src="https://www.youtube.com/embed/DScFlfN9vDk"
+                    title="Our song"
+                    allow="accelerometer; autoplay; clipboard-write;
+                    encrypted-media; gyroscope; picture-in-picture;
+                    web-share"
+                    allowfullscreen>
+                </iframe>
+
+            </div>
+
+
+            <!-- PERSONAL LETTER -->
+
+            <h2 class="section-title">
+               Hey my Enemy!! Words I wanted you to hear...
+            </h2>
+
+            <article class="letter">
+Hey!! my boy..i think u were fine..but na unta nerayah solanunu asa padran but idhu ella enaku unkita nerla sola dhairiyam illa becauase i think so na sona ne ena words ah la hurt paniduviyonu bayam..mind kulllayah nerayah vechukatan..ne nerayah tym soliruka na maritan adhunala ne maritanuu but na endha edathula marunanu enaku trla..but ena soli ne nerayah maritah nanu evlovoh try panitan thirupi ellamah matha but adhu vera mari dha mari pogutha thavira palayamari marala at the end some point la na accept panitan ok idhu maradhunu mind ku theriyudhu but my activities are still trying..
+
+Na unta nerayah solanu edhapathi na nama enga purunjukama poitomdradha pathii first na vandhu kalaiselvi ta irundhu aramikaran i broke u many because of her some point la ava topic la koda happy ah dha irundhom fun ah story pathu kalaichukutuu but na romba jelous and possasive anah nalayah nu trla nerayah aval pathi pesi unkita sanda potu una purunjukama hurt panirukan and na nenachutu irundha i trust u always nu and ena thavara una vera yarunalayum purunjuka mudiyadhunu but enaku ipodha puriyudhu na una nambadha naladha avlo sanda potananu i dont know adhu epadi nu i am sorry na una purunjukavah illa i need to trust u on that tym but bad realization ipodha theriyudhu..
+
+and the second thing is about my ex na avanga kita aniku ni8 apdi pesiruka kudadhuu i am sorry for breaking ur trust on me..na epodhum unkuda irukarapa onu dha nenaipa una na enikum hurt panira kudadhu epavum happy ah vechukanunu avlodhaa..
+
+the third thing iss na unta rendu vishyam marachutan idha epadi unta solanu enaku trla but idha marachu veka enaku thonala so ipo solaran first enaku dress stich panaradhukaga abu ena bike la kootitu pona basically idhu yarukuma theriyadhuu and en bdy anikum ena veliyah kootitu pona bcz aniku na romba break agi irundhaa next thing is nanu EEE la moni,logesh ellarum veliyah ponom oru nall evng cls vechapa aniku moni hostel en hostel pakathula dha avala vitutu en hostel porapa first he just flirt with me na kandukala then he try to come closer with me so i avoid him fully avana pathi na unta solirupan but idhu edhuvuma na solala..these are the two secrets of me..ne nenaipa ipo matum iva ena idhuku enta solaranu but enaku therinja na panuna thapu ellamah unta solitan idhukumela enta secrets edhuvum illa i dont want to broke the bond by someothers saying this to u so na solanunu nenachan and the next things na oru tym theriyama linkedin la kalaiselvi chat open panitan but promise na theriyama kaipatu dha ulla pochu na enanu koda pakala apovah veliyah vantan and nadha un mail ah phone la login aga try panuna idhu rendum na unkita sona poi ne aniku ketapa na illanu solitan but na poidha sona nadha adhu panadhu sorry..
+
+ipo unaku enmela suthama nambika irukadhunu i knoww na konjam keta ponah irundhurukan and the next thing is inum 2 to 3 weeks la ne kelambiruva una indha 4 years kudavah vechu kita irundhu pathurukan but ne porandradha accept panika mudiyala neryah nall ne poita na ena panuvan epadi irupanu yosichurukan but anah adhuku enta sollution illa bcx i am always dependent on u thats the only reason i got hurted enah na epadi la unta irukano adha na thirupi ne enaku pananunu asa patutan adhu dha na pana thapu na first marunadhu adhu dha bcz first na endha expectation uh illamah ellamah unaku panunah that the real one when expectations came everything goes,second thing first la na romba sanda poduvanenkudavah tym spend pananunu asa paduvan anah adhu ellamah ipo koranjutu na ipola unta sandaya podradhu illla edha irundhalum ok nu soli move agiran na marunadhu indha edathula dha enah sanda podrapa unmayana emotions veliyah vandhurum enaku unmela iruka kovam ellamah koti theethuruvan aprm nanah una thedi varuvan but some point la adhu unaku irritate aga aramichu sanda podra neyah porah aprm neyah varanu enalah ne illama irukamudiyaradhu illa adhunala na sanda podradha korachutan ipola i am being the girl in first year who always craves for u eyes epoda una papanu irupan unakagavah ipola 9.05 ku kelambuvan lunch la seekaram varuvan thirupi pakanunu cls ah vitu late ah kelambuvan avlo sight aducha indha two weeks ah alaga irundhadhu adhu oru marii na 3rd year la even sem la un kanah pakaradha vitutan na epavum soluvan unmela irukara love koraiyadhunu but sometimes some persons words nala adha mind la potutu na una love panaradha korachutan andha edathula na maritan epovum pola un kana matum pathutah irundhurundhanah una vitu ivlo dhooram poiruka matanu nenaikaran..
+
+unaku nyabagam irukanu trla na indha last ne andha lst naduvula avlo peru irundhum na una papan ne ena papah apola ur eyes just speeks what ever i need..thats a magic u knoww oru mari pannum ulla..na pesaradhu koranjurukalam attention koranjurukalam pakaradhu koranjurukalam priorities koranjurukalam but edhuvum marala akashh enaku epavum mah ellamah nedha ur my fairytale stry ena avlo patu indha mansuku una matum dha puduchuruka una verukavah illa..una vitu ponunu nerayan tym nenachuruku anah ponadha illa apdiyah ponalum manamketadhu thirumba unta vandhu nindruku..
+
+na una romba romba miss panaran akashh ne ena panni nu solikupadradhu tym poradha theriyiyama pesara calls rendu perum kana matum pathu siruchukara video calls..chellamah podra sanda and ur voice litrelly unaku epadi theriyala na roma miss panaran ne ena d potu kupadradhu enaku evlo pudikum theriyumaa but ipola edhuvuma illa da nama evlo happy ah irundhurukom theriyuma adhula enaku pokishama iruku ipoo apo avlo sirucha nala dha ipo ipadi irukamanu trla daa ne ena thituna enkita second tym en idhuku ndra vartha use panuna apola enaku aluga varla hurt anah but ne thirupi vandhu enat sorry nu oru vartha ketrupa en kanu adhupatuku kalagudhu edhuku alugaranu trla avlo aludhan apo..
+
+i know i never be urs but ur always mine enaku theriyum ne poiruvanu na hurt agakudadhu ne ena matha pala tym pala vidhama try panirukaa but enala mudiyala na unta nerayah vishyam expresss panuvan edhavadhu panitah irupan adhudha una kasta paduthudhonu nenachu na adhavum korachukutan unakaga asaya shirt eduthan bdy ku adha matum vangiko daa podhum..your always my favourite part of my life..i miss u so muchh..na onu tholava poi ipo oru ss edutha adha attach panirukan paru i was just happy after seeig that enah nama day start agaradhu end agaradhu nama kita dha andha heart and hug odaa ...i miss that everthying..unaku epadi trla but enaku adhu ellamah avlo alga irundhadhu ...
+
+unala mudunja iniku ni8 call panu unaku ok nah unta pesiyah romba nall achu daa..idhu ellam solanunu thonuchu solitan but i want to make it memoroble so i choose this wayy..be happy always at any cost epovah irundhalum ne ena kupadalam i am always be with u epavum irupan..i dont want to be part in ur happiness but i need to be be with u in your sad state so u can call me or text me to share okk..bye thangameyyyy...
+            </article>
+
+            <div class="footer">
+                Made with all the words I couldn't say out loud. ♡
+                <br><br>
+                Always your favourite little memory.
+            </div>
+
+        </div>
+    </div>
+
+</main>
+
+
+<script>
+
+// SECRET PIN
+
+const SECRET_PIN = "1201";
+
+const locked = document.getElementById("locked");
+const content = document.getElementById("content");
+const pin = document.getElementById("pin");
+const error = document.getElementById("error");
+
+function unlockWallet() {
+
+    if (pin.value === SECRET_PIN) {
+
+        locked.classList.add("hidden");
+        content.classList.remove("hidden");
+        error.textContent = "";
+
+    } else {
+
+        error.textContent =
+            "That number didn't open the wallet. Try again.";
+
+        pin.value = "";
+        pin.focus();
+
+    }
+
+}
+
+// OPEN WALLET
+
+document.getElementById("unlock")
+.addEventListener("click", unlockWallet);
+
+pin.addEventListener("keydown", function(e) {
+
+    if (e.key === "Enter") {
+        unlockWallet();
+    }
+
+});
+
+// CLOSE WALLET
+
+document.getElementById("lockAgain")
+.addEventListener("click", function() {
+
+    content.classList.add("hidden");
+    locked.classList.remove("hidden");
+
+    pin.value = "";
+
+});
+
+</script>
+
+</body>
+</html>
